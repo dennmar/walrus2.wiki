@@ -1,0 +1,66 @@
+Building and Running Walrus
+----------------------------
+
+- Added jar files from http://www.caida.org/tools/visualization/walrus/download/walrus-0.6.3.tar.gz
+    - Must specify jar files in CLASSPATH
+        - export CLASSPATH=mp.jar:antlrall-mod.jar:libsea.jar:.
+        - The current directory, . is in the default classpath, but if using the -cp option will not include
+          the current directory unless explicitly specified 
+- To avoid installing jikes, you can do 'make -f Makefile.nodep' instead
+- Java3D already comes preinstalled on Mac as version 1.3 in /System/Library/Java/Extensions/
+- NoClassDefFoundError can occur if:
+    - The class is not available in the Java Classpath
+    - A start-up script is overriding the CLASSPATH environment variable
+    - One of it's dependencies like a native library is not available
+    - Static initialization failed
+- Problems with older versions of Java3d and newer versions of JDK
+    - Switched to JDK 1.6 to resolve this problem
+
+File format for Walrus graphs
+-----------------------------
+
+- There are three object types: nodes, links, and paths
+    - All have an implicitly defined ID
+        - The ID's range, without gaps, from 0 to object_count - 1, where object_count is the total number of 
+          objects of a particular type included in a file
+        - In other words, the ID of a link or path is its index in its respective array
+        - Nodes are special in that they are not not explicitly defined in a graph file, no information is 
+          actually stored, or available, about the ultimate correspondence between nodes and ID's
+            - The creator of the graph file must choose an ordering of the nodes and adhere to the ordering
+              they have set when writing data about nodes to the file
+            - For example, there could be three nodes A, B, and C with links from A to B and A to C and sizes
+              123, 456, 789 respectively. The creator can order it so that A is node 0, B is node 1, and C is node 
+              2. With this ordering, the creator would write to the file:
+
+              ...
+              @links=[
+                  { @source=0; @destination=1; },
+                  { @source=0; @destination=2; }
+              ];
+              ...
+              @attributeDefinitions=[
+                  {
+                      @name=$size;
+                      @type=int;
+                      @default=;
+                      @nodeValues=[
+                          { @id=0; @value=123; },
+                          { @id=1; @value=456; },
+                          { @id=2; @value=789; }
+                      ];
+                      @linkValues=;
+                      @pathValues=;
+              },
+              ...
+ 
+- @links is an array of all connections between nodes
+- Each attribute definition includes three lists in which the values of the attributes for nodes, links, and
+  paths are provided
+    - An attribute can be one of eight basic types: boolean, integer, float, double, string, triples of floats,
+      triples of doubles, and enumerations
+    - Can set a default value for an attribute
+    - Attributes can be used to specify which nodes to hide by using boolean values
+- Every graph file needs at least one spanning tree
+    - A spanning tree must specify the root node and tree links
+    - The attributes of the spanning tree will be the node labels that can appear on the graph when running Walrus
+    - A spanning tree must cover all nodes i.e. cannot draw two separate trees in one Walrus graph
