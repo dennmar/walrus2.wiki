@@ -1,0 +1,4 @@
+- Move from Makefile to Ant
+- Create basic graphs for Walrus
+- Fix "unchecked or unsafe operations" warning when compiling
+    - Caused by use of raw types in H3Transformer.java, H3GraphLoader.java, and H3Main.java
