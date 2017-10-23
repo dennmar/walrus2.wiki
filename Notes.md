@@ -64,3 +64,11 @@ File format for Walrus graphs
     - A spanning tree must specify the root node and tree links
     - The attributes of the spanning tree will be the node labels that can appear on the graph when running Walrus
     - A spanning tree must cover all nodes i.e. cannot draw two separate trees in one Walrus graph
+
+GitHub Pull Request
+-------------------
+
+- In order to prevent previous commits from showing up again in the pull request, the master branch should be
+  rebased
+    - Follow https://blog.bigbinary.com/2013/09/13/how-to-keep-your-fork-uptodate.html for instructions on how
+      to keep the forked repository updated
