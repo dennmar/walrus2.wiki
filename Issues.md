@@ -5,3 +5,4 @@
     - Resolved by using parameterized types instead
     - Updated README.md as well, because Generics were introduced in JDK 1.5.0
 - ~GitHub showing commits that were already merged in pull request~
+- Write asGraphGenerator.py to create a graph for Walrus from the autonomous system relationships and clique files
