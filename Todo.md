@@ -3,7 +3,7 @@
 - ~Fix NoClassDefFound error when running Walrus~
 - ~Update README~
 - ~Run Walrus on tonic~
-- Make basic graphs for Walrus
+- ~Make basic graphs for Walrus~
 - Make a graph of the file with the autonomous system data from October 1, 2017
 - Color nodes
 - Create beautiful pictures for the website
