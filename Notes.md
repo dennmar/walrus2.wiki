@@ -72,3 +72,15 @@ GitHub Pull Request
   rebased
     - Follow https://blog.bigbinary.com/2013/09/13/how-to-keep-your-fork-uptodate.html for instructions on how
       to keep the forked repository updated
+
+Graph Generation
+----------------
+
+- Store ASN, a list of its providers, and a list of its siblings in a tuple
+    - Store that tuple in a list sorted by ascending ASN
+- Topological sort so that no customer appears before its provider
+- The customer cones file (at least for October 1st, 2017) contains a customer cone for every ASN listed in the
+  relationships file
+    - By sorting the customer cones file, I can match each line number with the index of the corresponding
+      ASN tuple in my list
+- Add links by searching for a provider in the topologically sorted list backwards
