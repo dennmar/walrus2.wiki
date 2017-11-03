@@ -84,3 +84,5 @@ Graph Generation
     - By sorting the customer cones file, I can match each line number with the index of the corresponding
       ASN tuple in my list
 - Add links by searching for a provider in the topologically sorted list backwards
+- Can label nodes with specified strings by file parsing
+    - Then add another attribute with bool type for color selection to match desired nodes
