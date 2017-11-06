@@ -86,6 +86,9 @@ Graph Generation
 - Add links by searching for a provider in the topologically sorted list backwards
 - Can label nodes with specified strings by file parsing
     - Then add another attribute with bool type for color selection to match desired nodes
+- When a customer must be assigned to a single provider, it should be the provider of greatest depth
+    - If there are multiple providers of equal greatest depth, the provider with the largest customer cone 
+      should be chosen
 
 Dataset Assumptions
 -------------------
