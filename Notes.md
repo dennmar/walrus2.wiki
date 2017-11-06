@@ -86,3 +86,8 @@ Graph Generation
 - Add links by searching for a provider in the topologically sorted list backwards
 - Can label nodes with specified strings by file parsing
     - Then add another attribute with bool type for color selection to match desired nodes
+
+Dataset Assumptions
+-------------------
+
+- In general, it cannot be assumed that A's customer cone will fully contain B's customer cone where B is a customer of A
