@@ -94,3 +94,5 @@ Dataset Assumptions
 -------------------
 
 - In general, it cannot be assumed that A's customer cone will fully contain B's customer cone where B is a customer of A
+- Cannot assume that the customer cone will contain all direct customers
+    - Ex: 3491 is a provider of 2516, but 2516 does not appear in 3491's customer cone
