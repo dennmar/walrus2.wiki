@@ -115,6 +115,10 @@ Dataset Assumptions
   customer of A
 - Cannot assume that the customer cone will contain all direct customers
     - Ex: 3491 is a provider of 2516, but 2516 does not appear in 3491's customer cone
+- I have assumed that autonomous systems mentioned in the customer cones file and the autonomous relationships
+  file are exactly the same so that if both were sorted by ascending ASN, they would match exactly
+    - This is why I have made the assumption that I can match an index in the autonomous_systems list to 
+      to the same exact autonomous system in the sorted customer_cones
 
 Unfinished
 ----------
