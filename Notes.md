@@ -84,8 +84,14 @@ Graph Generation
     - By sorting the customer cones file, I can match each line number with the index of the corresponding
       ASN tuple in my list
 - Add links by searching for a provider in the topologically sorted list backwards
+- Assign depth through a batch system with the initial ASN of each depth marked as a depth level separator
+- 
 - Can label nodes with specified strings by file parsing
     - Then add another attribute with bool type for color selection to match desired nodes
+    - Labels formatted as [asn]|[desired_label]
+        - Ex: 3356|Level 3 Communications, Inc.
+    - Should put label and selector name at the top for attribute names as # name: [label_name] [selector_name]
+        - Ex: # name: organization_name top_provider
 - When a customer must be assigned to a single provider, it should be the provider of greatest depth
     - If there are multiple providers of equal greatest depth, the provider with the largest customer cone 
       should be chosen
@@ -93,10 +99,14 @@ Graph Generation
     - In order to color by that color attribute, select RGB in Color Scheme -> Node/Tree Link/Nontree Link Color 
       and then make sure the correct attribute in Display ->  Node/Tree Link/Nontree Link Color -> Color 
       Attribute is selected
+- Nodes and links can be hidden with an attribute that has a bool type
+    - Then selecting that attribute in Color Scheme -> Node/Tree Link/Nontree Link Color -> Selection Attribute
+      will only display the ones with a True value
 
 Dataset Assumptions
 -------------------
 
-- In general, it cannot be assumed that A's customer cone will fully contain B's customer cone where B is a customer of A
+- In general, it cannot be assumed that A's customer cone will fully contain B's customer cone where B is a 
+  customer of A
 - Cannot assume that the customer cone will contain all direct customers
     - Ex: 3491 is a provider of 2516, but 2516 does not appear in 3491's customer cone
