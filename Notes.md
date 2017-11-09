@@ -130,5 +130,8 @@ Unfinished
     - Then, create a list of strings for the corresponding node where the RGB value is calculated as
       ((R * 256) + G) * 256 + B
     - Use write_attribute with the list of strings for the node values
-- The graph with all provider-customer relationships (without orphans) requires extended precision
+- The rendering of the graph with all provider-customer relationships (without orphans) requires extended 
+  precision
+    - When rendering the graph, output like "Switching to extended precision for subtree at node 28263" is 
+      printed
     - Cannot tell what this means
