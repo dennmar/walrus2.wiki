@@ -115,3 +115,14 @@ Dataset Assumptions
   customer of A
 - Cannot assume that the customer cone will contain all direct customers
     - Ex: 3491 is a provider of 2516, but 2516 does not appear in 3491's customer cone
+
+Unfinished
+----------
+
+- Does not draw nontree links
+    - Peer to peer links and provider-customer links (other than the provider of greatest depth) are not drawn
+- Does not color nodes
+    - Solution: parse a color file where lines are formatted as [asn]|[red_value]|[green_value]|[blue_value]
+    - Then, create a list of strings for the corresponding node where the RGB value is calculated as
+      ((R * 256) + G) * 256 + B
+    - Use write_attribute with the list of strings for the node values
