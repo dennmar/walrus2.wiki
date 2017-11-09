@@ -85,7 +85,6 @@ Graph Generation
       ASN tuple in my list
 - Add links by searching for a provider in the topologically sorted list backwards
 - Assign depth through a batch system with the initial ASN of each depth marked as a depth level separator
-- 
 - Can label nodes with specified strings by file parsing
     - Then add another attribute with bool type for color selection to match desired nodes
     - Labels formatted as [asn]|[desired_label]
