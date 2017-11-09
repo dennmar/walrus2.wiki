@@ -98,10 +98,12 @@ Graph Generation
 - Color should be specified with an integer value since it takes less memory than a Float3 or Double3 tuple
     - In order to color by that color attribute, select RGB in Color Scheme -> Node/Tree Link/Nontree Link Color 
       and then make sure the correct attribute in Display ->  Node/Tree Link/Nontree Link Color -> Color 
-      Attribute is selected
+      Attribute is selected in the application
 - Nodes and links can be hidden with an attribute that has a bool type
     - Then selecting that attribute in Color Scheme -> Node/Tree Link/Nontree Link Color -> Selection Attribute
-      will only display the ones with a True value
+      in the application will only display the ones with a True value
+- Note: Rendering -> Update in the application is needed if you change displays or colors after the initial
+  rendering
 
 Dataset Assumptions
 -------------------
