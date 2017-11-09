@@ -89,6 +89,10 @@ Graph Generation
 - When a customer must be assigned to a single provider, it should be the provider of greatest depth
     - If there are multiple providers of equal greatest depth, the provider with the largest customer cone 
       should be chosen
+- Color should be specified with an integer value since it takes less memory than a Float3 or Double3 tuple
+    - In order to color by that color attribute, select RGB in Color Scheme -> Node/Tree Link/Nontree Link Color 
+      and then make sure the correct attribute in Display ->  Node/Tree Link/Nontree Link Color -> Color 
+      Attribute is selected
 
 Dataset Assumptions
 -------------------
