@@ -76,6 +76,10 @@ GitHub Pull Request
 Graph Generation
 ----------------
 
+- To save memory and extra methods, follow the informal format that champagne.graph follows
+    - After downloading the binary distribution from 
+      http://www.caida.org/tools/visualization/walrus/#download
+      champagne.graph can be found in the samples directory
 - Store ASN, a list of its providers, and a list of its siblings in a tuple
     - Store that tuple in a list sorted by ascending ASN
 - Topological sort so that no customer appears before its provider
